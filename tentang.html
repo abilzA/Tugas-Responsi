@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami · Portal Layanan Masyarakat</title>
+    
+    <!-- Font & icon untuk tampilan modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #f4f7fb;
+            color: #1a2639;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Dark mode class */
+        body.dark-mode {
+            background: #1a2639;
+            color: #e0e9f0;
+        }
+        
+        body.dark-mode header {
+            background: rgba(20, 35, 45, 0.9);
+            border-bottom: 1px solid #2a4055;
+        }
+        
+        body.dark-mode .about-card,
+        body.dark-mode .mission-card,
+        body.dark-mode .value-card,
+        body.dark-mode .timeline-card,
+        body.dark-mode .team-card {
+            background: #1e3347;
+            border: 1px solid #2a4a60;
+            color: #e0edf5;
+        }
+        
+        body.dark-mode .about-card p,
+        body.dark-mode .mission-card p,
+        body.dark-mode .value-card p,
+        body.dark-mode .team-card p {
+            color: #cbdbe9;
+        }
+        
+        body.dark-mode .section-title {
+            color: #e0edf5;
+        }
+        
+        body.dark-mode .section-subtitle {
+            color: #b0c8da;
+        }
+        
+        body.dark-mode .stat-number {
+            color: #e0edf5;
+        }
+        
+        body.dark-mode .stat-label {
+            color: #b0c8da;
+        }
+        
+        body.dark-mode .value-icon {
+            background: #0f5e7e;
+            color: white;
+        }
+        
+        body.dark-mode .timeline-dot {
+            background: #0f5e7e;
+            border-color: #1e3347;
+        }
+        
+        body.dark-mode .timeline-content {
+            background: #162b38;
+        }
+        
+        body.dark-mode footer {
+            background: #0e1e2a;
+            color: #a0b8cc;
+        }
+
+        /* header modern dengan efek blur */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 20, 30, 0.08);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgba(0,60,100,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #0b3954, #2a6477);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 2rem;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            flex: 1;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e3b4f;
+            padding: 0.4rem 0;
+            position: relative;
+            transition: color 0.2s ease;
+            font-size: 1rem;
+        }
+
+        body.dark-mode nav a {
+            color: #cbdbe9;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: #1e6f8f;
+            border-radius: 4px;
+            transition: width 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        nav a:hover {
+            color: #0a4158;
+        }
+
+        body.dark-mode nav a:hover {
+            color: #9ac7e0;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* active state untuk tentang */
+        nav a[href="tentang.html"] {
+            color: #0f5e7e;
+            font-weight: 600;
+        }
+        nav a[href="tentang.html"]::after {
+            width: 100%;
+            background: #0f5e7e;
+        }
+
+        /* Dark mode toggle button */
+        #darkModeToggle {
+            background: #1d6f90;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,80,110,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-left: 1rem;
+            white-space: nowrap;
+        }
+
+        #darkModeToggle:hover {
+            background: #0f5e7e;
+            transform: scale(1.05);
+            box-shadow: 0 8px 18px rgba(0,60,90,0.3);
+        }
+
+        /* Main container */
+        .about-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Hero section */
+        .about-hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeSlideUp 0.5s ease;
+        }
+
+        .about-hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #113946;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        body.dark-mode .about-hero h2 {
+            color: #e0edf5;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            color: #2a4a60;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        body.dark-mode .about-hero p {
+            color: #b0c8da;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1d6f90;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #4f6577;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Main about card */
+        .about-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            background: linear-gradient(145deg, #ffffff, #f9fcff);
+            border-radius: 32px;
+            padding: 3rem;
+            box-shadow: 0 20px 30px -10px rgba(0, 50, 70, 0.12);
+            border: 1px solid rgba(120, 180, 210, 0.2);
+            margin-bottom: 3rem;
+            animation: fadeSlideUp 0.5s 0.1s backwards;
+        }
+
+        .about-card p {
+            font-size: 1.2rem;
+            color: #2a4050;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Mission section */
+        .mission-section {
+            margin-bottom: 4rem;
+            animation: fadeSlideUp 0.5s 0.15s backwards;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #113946;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title i {
+            color: #1d6f90;
+            margin-right: 10px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .mission-card {
+            background: #ffffffdd;
+            border-radius: 28px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(120, 180, 210, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px rgba(0, 80, 110, 0.2);
+            border-color: #1d6f90;
+        }
+
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            background: #e1f0f7;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: #1d6f90;
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover .mission-icon {
+            background: #1d6f90;
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .mission-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #113946;
+        }
+
+        body.dark-mode .mission-card h3 {
+            color: #e0edf5;
+        }
+
+        .mission-card p {
+            color: #2a4050;
+            line-height: 1.6;
+        }
+
+        /* Values section */
+        .values-section {
+            margin-bottom: 4rem;
+            animation: fadeSlideUp 0.5s 0.2s backwards;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: #ffffffdd;
+            border-radius: 28px;
+            padding: 2rem;
+            border: 1px solid rgba(120, 180, 210, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px rgba(0, 80, 110, 0.2);
+            border-color: #1d6f90;
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background: #e1f0f7;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: #1d6f90;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            background: #1d6f90;
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+            border-radius: 16px;
+        }
+
+        .value-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #113946;
+        }
+
+        body.dark-mode .value-card h4 {
+            color: #e0edf5;
+        }
+
+        .value-card p {
+            color: #2a4050;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Timeline section */
+        .timeline-section {
+            margin-bottom: 4rem;
+            animation: fadeSlideUp 0.5s 0.25s backwards;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #1d6f90, #9ac7e0);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: #1d6f90;
+            border: 3px solid white;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: #ffffffdd;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid rgba(120, 180, 210, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: #1d6f90;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #113946;
+        }
+
+        body.dark-mode .timeline-content h4 {
+            color: #e0edf5;
+        }
+
+        .timeline-content p {
+            color: #2a4050;
+            font-size: 0.95rem;
+        }
+
+        /* Team section */
+        .team-section {
+            margin-bottom: 4rem;
+            animation: fadeSlideUp 0.5s 0.3s backwards;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: #ffffffdd;
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(120, 180, 210, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px rgba(0, 80, 110, 0.2);
+            border-color: #1d6f90;
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: #e1f0f7;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 2.5rem;
+            color: #1d6f90;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-avatar {
+            background: #1d6f90;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .team-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: #113946;
+        }
+
+        body.dark-mode .team-card h4 {
+            color: #e0edf5;
+        }
+
+        .team-role {
+            color: #1d6f90;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .team-card p {
+            color: #4f6577;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* footer */
+        footer {
+            text-align: center;
+            margin: 2rem 2rem 1.5rem;
+            color: #506e82;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(0,55,80,0.1);
+            padding-top: 1.8rem;
+        }
+
+        /* animasi */
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* responsive */
+        @media (max-width: 900px) {
+            .timeline::before { left: 30px; }
+            .timeline-item { justify-content: flex-start !important; }
+            .timeline-dot { left: 30px; }
+            .timeline-content { width: calc(100% - 60px); margin-left: 60px; }
+        }
+
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            header h1 { margin-right: 0; }
+            nav { width: 100%; }
+            #darkModeToggle { margin-left: 0; align-self: flex-start; }
+            .about-container { margin: 2rem 1rem; }
+            .about-hero h2 { font-size: 2.2rem; }
+            .about-card { padding: 2rem; }
+        }
+
+        @media (max-width: 500px) {
+            .about-hero h2 { font-size: 1.8rem; }
+            .hero-stats { gap: 1.5rem; }
+            .stat-number { font-size: 1.8rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-info-circle" style="background: none; -webkit-text-fill-color: #1d6f90; margin-right: 8px;"></i> Tentang Kami</h1>
+        
+        <nav>
+            <a href="index.html"><i class="fas fa-home" style="margin-right: 5px;"></i>Beranda</a>
+            <a href="layanan.html"><i class="fas fa-hand-holding-heart" style="margin-right: 5px;"></i>Layanan</a>
+            <a href="pengaduan.html"><i class="fas fa-comment-dots" style="margin-right: 5px;"></i>Pengaduan</a>
+            <a href="berita.html"><i class="fas fa-bullhorn" style="margin-right: 5px;"></i>Berita</a>
+            <a href="tentang.html"><i class="fas fa-info-circle" style="margin-right: 5px;"></i>Tentang</a>
+            <a href="kontak.html"><i class="fas fa-envelope" style="margin-right: 5px;"></i>Kontak</a>
+        </nav>
+
+        <button onclick="toggleDarkMode()" id="darkModeToggle">
+            <i class="fas fa-moon"></i> <span>Dark Mode</span>
+        </button>
+    </header>
+
+    <main class="about-container">
+        <!-- Hero section -->
+        <div class="about-hero">
+            <h2>Tentang Portal Layanan Masyarakat</h2>
+            <p>Platform digital yang hadir untuk memudahkan akses layanan publik dan menampung aspirasi masyarakat</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Pengguna</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1.5K+</div>
+                    <div class="stat-label">Pengaduan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Layanan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main description -->
+        <div class="about-card">
+            <p>
+                <i class="fas fa-quote-left" style="color: #1d6f90; opacity: 0.3; font-size: 2rem; margin-right: 10px;"></i>
+                Website ini dibuat untuk membantu masyarakat dalam mendapatkan informasi layanan publik 
+                serta memberikan pengaduan secara online. Kami percaya bahwa akses terhadap layanan publik 
+                yang berkualitas adalah hak setiap warga negara.
+                <i class="fas fa-quote-right" style="color: #1d6f90; opacity: 0.3; font-size: 2rem; margin-left: 10px;"></i>
+            </p>
+        </div>
+
+        <!-- Misi section -->
+        <div class="mission-section">
+            <h3 class="section-title"><i class="fas fa-bullseye"></i> Misi Kami</h3>
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon"><i class="fas fa-universal-access"></i></div>
+                    <h3>Akses Mudah</h3>
+                    <p>Menyediakan akses informasi layanan publik yang mudah, cepat, dan transparan bagi seluruh masyarakat</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Menampung Aspirasi</h3>
+                    <p>Menjadi wadah pengaduan dan aspirasi masyarakat yang responsif dan solutif</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Pelayanan Prima</h3>
+                    <p>Memberikan pelayanan terbaik dengan mengedepankan kepuasan masyarakat</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nilai-nilai section -->
+        <div class="values-section">
+            <h3 class="section-title"><i class="fas fa-gem"></i> Nilai-nilai Kami</h3>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-check-circle"></i></div>
+                    <h4>Transparan</h4>
+                    <p>Setiap proses dan informasi disampaikan secara terbuka dan dapat diakses oleh semua pihak</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-bolt"></i></div>
+                    <h4>Cepat Tanggap</h4>
+                    <p>Menanggapi setiap pengaduan dan pertanyaan dengan cepat dan tepat</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h4>Adil</h4>
+                    <p>Melayani seluruh masyarakat tanpa diskriminasi dan memihak</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-users"></i></div>
+                    <h4>Kolaboratif</h4>
+                    <p>Bekerja sama dengan berbagai pihak untuk memberikan solusi terbaik</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline section -->
+        <div class="timeline-section">
+            <h3 class="section-title"><i class="fas fa-history"></i> Perjalanan Kami</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2020</span>
+                        <h4>Awal Mula</h4>
+                        <p>Website pertama kali diluncurkan dengan 3 layanan dasar: KTP, KK, dan Akta Kelahiran</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2022</span>
+                        <h4>Fitur Pengaduan</h4>
+                        <p>Menambahkan fitur pengaduan online untuk menampung aspirasi masyarakat</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2024</span>
+                        <h4>Ekspansi Layanan</h4>
+                        <p>Layanan bertambah menjadi 12 jenis, termasuk perizinan usaha dan dokumen kependudukan</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2026</span>
+                        <h4>Transformasi Digital</h4>
+                        <p>Meluncurkan tampilan baru yang lebih modern dan fitur dark mode</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team section -->
+        <div class="team-section">
+            <h3 class="section-title"><i class="fas fa-users-cog"></i> Tim Kami</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                    <h4>Dr. Ahmad Fauzi</h4>
+                    <div class="team-role">Direktur Utama</div>
+                    <p>Penggerak utama transformasi digital layanan publik</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-cog"></i></div>
+                    <h4>Siti Rahma, M.Kom</h4>
+                    <div class="team-role">Kepala IT</div>
+                    <p>Arsitek di balik platform digital yang user-friendly</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-headset"></i></div>
+                    <h4>Budi Santoso</h4>
+                    <div class="team-role">Koordinator Layanan</div>
+                    <p>Memastikan setiap pengaduan mendapatkan respons cepat</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <h4>Dewi Lestari</h4>
+                    <div class="team-role">Hubungan Masyarakat</div>
+                    <p>Menjembatani komunikasi dengan masyarakat</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><i class="far fa-copyright"></i> 2026 Portal Layanan Masyarakat · Bersama membangun pelayanan yang lebih baik <i class="fas fa-heart" style="color: #c15b7d; margin-left: 5px;"></i></p>
+    </footer>
+
+    <script>
+        // Fungsi untuk dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            
+            const btn = document.getElementById('darkModeToggle');
+            const icon = btn.querySelector('i');
+            const span = btn.querySelector('span');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                span.textContent = 'Light Mode';
+                localStorage.setItem('portalTheme', 'dark');
+            } else {
+                icon.className = 'fas fa-moon';
+                span.textContent = 'Dark Mode';
+                localStorage.setItem('portalTheme', 'light');
+            }
+        }
+
+        // Cek preferensi theme dari localStorage
+        (function() {
+            const savedTheme = localStorage.getItem('portalTheme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                const btn = document.getElementById('darkModeToggle');
+                const icon = btn.querySelector('i');
+                const span = btn.querySelector('span');
+                icon.className = 'fas fa-sun';
+                span.textContent = 'Light Mode';
+            }
+        })();
+
+        // Smooth click effect untuk nav links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                link.style.transform = 'scale(1.05)';
+                setTimeout(() => link.style.transform = '', 200);
+            });
+        });
+
+        // Interaksi untuk kartu
+        document.querySelectorAll('.mission-card, .value-card, .team-card, .timeline-content').forEach(card => {
+            card.addEventListener('click', function(e) {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => this.style.transform = '', 150);
+                
+                // Tampilkan toast sederhana
+                const title = this.querySelector('h3, h4')?.innerText || 'Informasi';
+                showToast(`📌 ${title} - Klik untuk detail lebih lanjut`, 'info');
+            });
+        });
+
+        // Fungsi toast sederhana
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.style.position = 'fixed';
+            toast.style.bottom = '24px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.background = document.body.classList.contains('dark-mode') ? '#1e3347' : '#1d6f90';
+            toast.style.color = 'white';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '60px';
+            toast.style.zIndex = '999';
+            toast.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+            toast.style.fontWeight = '500';
+            toast.style.animation = 'fadeSlideUp 0.3s ease';
+            toast.innerHTML = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s';
+                setTimeout(() => toast.remove(), 500);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
